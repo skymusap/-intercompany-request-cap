@@ -1,0 +1,31 @@
+{
+  "name": "intercompany-request-cap",
+  "version": "1.0.0",
+  "workspaces": [
+    "app"
+  ],
+  "scripts": {
+    "start": "cds-serve",
+    "dev:cap": "cds watch",
+    "dev:ui": "npm run dev --workspace=app",
+    "build": "cds build --production",
+    "preview": "npm run build --workspace=app && cds watch",
+    "test": "jest --testPathPattern=test"
+  },
+  "dependencies": {
+    "@cap-js/hana": "^2",
+    "@sap/cds": "^9"
+  },
+  "devDependencies": {
+    "@cap-js/cds-test": "^1.0.0",
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9.9.0",
+    "jest": "^29.7.0"
+  },
+  "cds": {
+    "requires": {
+      "auth": "dummy"
+    }
+  },
+  "private": true
+}

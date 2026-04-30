@@ -1,0 +1,12 @@
+apiVersion: solution.sap/v1
+kind: Solution
+
+metadata:
+  name: intercompany-request-form
+  version: 1.0.0
+  description: >
+    Intercompany provision request form with multi-batch line items, SBPA 2-level approval workflow,
+    ADI document generation, and S/4HANA On-Premise accounting document posting.
+
+assets:
+  - ref: ./assets/intercompany-request-cap/asset.yaml

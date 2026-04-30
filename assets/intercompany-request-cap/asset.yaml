@@ -1,0 +1,66 @@
+apiVersion: asset.sap/v1
+kind: Asset
+
+metadata:
+  name: intercompany-request-cap
+  version: 1.0.0
+  description: >
+    CAP Node.js application for intercompany provision request management.
+    Includes React UI5 frontend, SBPA workflow integration, and S/4HANA On-Premise posting.
+
+type: cap-app
+
+provides:
+  protocols: [odata-v4, rest]
+  service:
+    protocol: odata-v4
+    endpoints:
+      - name: intercompany
+        path: /odata/v4/intercompany
+
+components:
+  - name: srv
+    type: srv
+    buildPath: .
+    port: 4004
+    provides:
+      endpoints:
+        - path: /odata/v4
+          port: 4004
+          protocol: http
+      protocols: [odata-v4, rest]
+    requires:
+      - name: hdi-container
+        kind: platform-service
+        service: hana
+        plan: hdi-shared
+
+  - name: hdi-deployer
+    type: hdi-deployer
+    buildPath: .
+    requires:
+      - name: hdi-container
+        kind: platform-service
+        service: hana
+        plan: hdi-shared
+    custom:
+      lifecycle: init
+
+probes:
+  startup:
+    path: /health
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 18
+  liveness:
+    path: /health
+    initialDelaySeconds: 15
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
+  readiness:
+    path: /health
+    initialDelaySeconds: 5
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 3
